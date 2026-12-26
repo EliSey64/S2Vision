@@ -153,6 +153,8 @@ class MainActivity : Activity() {
 }
 
 class OverlayService : Service() {
+        override fun onBind(intent: Intent?): android.os.IBinder? = null
+    
 
     data class Box(
         val left: Float,
@@ -601,7 +603,7 @@ private fun setupOverlayViews() {
                 fabParams.x = startX + dx.toInt()
                 fabParams.y = startY + dy.toInt()
                 try {
-                    wm.updateViewLayout(fabView, fabParams)
+                    fabView?.let { wm.updateViewLayout(it, fabParams) }
                 } catch (_: Exception) {
                 }
                 true
@@ -737,16 +739,15 @@ private fun updateStatusText() {
             root.addView(sb)
         }
 
-        addSlider("Порог красного (R-G/B)", 100, redDiff - 25, { it + 25 }) {
-            redDiff = it + 25
+        addSlider("Порог красного (R-G/B)", 100, redDiff - 25, { (it + 25).toString() }) {
+        redDiff = it + 25
         }
-        addSlider("Мин. размер", 40, minAreaCells, { it }) {
+        addSlider("Мин. размер", 40, minAreaCells, { it.toString() }) {
             minAreaCells = max(1, it)
         }
-        addSlider("Толщина линий", 12, thickness.toInt() - 2, { it + 2 }) {
+        addSlider("Толщина линий", 12, thickness.toInt() - 2, { (it + 2).toString() }) {
             thickness = (it + 2).toFloat()
         }
-
         statusText = TextView(this).apply {
             text = "Целей: 0 | Красных: 0 | FPS: 0"
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
