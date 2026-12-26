@@ -586,7 +586,7 @@ private fun setupOverlayViews() {
     var startX = 0
     var startY = 0
     var moved = false
-    fabView.setOnTouchListener { _, ev ->
+    fabView?.setOnTouchListener { _, ev ->
         when (ev.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
                 downRawX = ev.rawX
